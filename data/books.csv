@@ -1,0 +1,301 @@
+id	title	author	genre	keywords	rating	available
+1	The Great Gatsby	F Scott Fitzgerald	Fiction	classic society wealth american dream	4.7	1
+2	Pride and Prejudice	Jane Austen	Romance	love marriage society classic	4.4	1
+3	The Adventures of Sherlock Holmes	Arthur Conan Doyle	Mystery	detective crime investigation clues	4.1	1
+4	The Shining	Stephen King	Horror	hotel supernatural horror suspense	4.8	1
+5	Dune	Frank Herbert	Science Fiction	space future politics empire	4.5	1
+6	The Hobbit	J R R Tolkien	Fantasy	adventure magic quest fantasy	4.2	1
+7	Sapiens	Yuval Noah Harari	History	humanity civilization evolution history	4.9	1
+8	Steve Jobs	Walter Isaacson	Biography	technology entrepreneur apple biography	4.6	1
+9	Atomic Habits	James Clear	Self-Help	habits productivity improvement growth	4.3	1
+10	Clean Code	Robert C Martin	Technology	programming software code engineering	4.0	1
+11	A Brief History of Time	Stephen Hawking	Science	physics universe cosmology science	4.7	1
+12	Meditations	Marcus Aurelius	Philosophy	stoicism wisdom life philosophy	4.4	1
+13	The Psychology of Money	Morgan Housel	Business	money finance investing psychology	4.1	1
+14	The Raven	Edgar Allan Poe	Poetry	poetry gothic loss dark	4.8	1
+15	Gone Girl	Gillian Flynn	Thriller	crime suspense marriage mystery	4.5	1
+16	1984	George Orwell	Fiction	dystopia politics surveillance society	4.2	1
+17	The Alchemist	Paulo Coelho	Fiction	dream journey destiny inspiration	4.9	0
+18	Dracula	Bram Stoker	Horror	vampire gothic supernatural horror	4.6	1
+19	Foundation	Isaac Asimov	Science Fiction	space empire future civilization	4.3	1
+20	The Silent Patient	Alex Michaelides	Thriller	psychological crime suspense mystery	4.0	1
+21	Harry Potter and the Sorcerers Stone	J K Rowling	Fantasy	magic wizard school adventure	4.7	1
+22	The Da Vinci Code	Dan Brown	Mystery	mystery history conspiracy codes	4.4	1
+23	Ikigai	Hector Garcia	Self-Help	purpose happiness life wellbeing	4.1	1
+24	Zero to One	Peter Thiel	Business	startup innovation entrepreneurship business	4.8	1
+25	The Theory of Everything	Kitty Ferguson	Science	physics cosmology hawking science	4.5	1
+26	Jane Eyre	Charlotte Bronte	Romance	love society gothic classic	4.2	1
+27	Wings of Fire	APJ Abdul Kalam	Biography	india science leadership inspiration	4.9	1
+28	The Art of War	Sun Tzu	Philosophy	strategy leadership conflict philosophy	4.6	1
+29	Introduction to Algorithms	Thomas H Cormen	Technology	algorithms programming computer science	4.3	1
+30	Milk and Honey	Rupi Kaur	Poetry	love emotions healing poetry	4.0	1
+31	To Kill a Mockingbird	Harper Lee	Fiction	justice race childhood society	4.7	1
+32	The Catcher in the Rye	J D Salinger	Fiction	coming of age identity alienation	4.4	1
+33	Brave New World	Aldous Huxley	Science Fiction	dystopia technology society future	4.1	1
+34	Catch-22	Joseph Heller	Fiction	war satire absurdity military	4.8	0
+35	The Grapes of Wrath	John Steinbeck	Fiction	depression family migration america	4.5	1
+36	To the Lighthouse	Virginia Woolf	Fiction	family memory modernism identity	4.2	1
+37	Invisible Man	Ralph Ellison	Fiction	identity society race america	4.9	1
+38	Native Son	Richard Wright	Fiction	society race crime america	4.6	1
+39	Beloved	Toni Morrison	Fiction	memory slavery family trauma	4.3	1
+40	The Color Purple	Alice Walker	Fiction	family resilience identity letters	4.0	1
+41	One Hundred Years of Solitude	Gabriel Garcia Marquez	Fiction	magical realism family history solitude	4.7	1
+42	The Kite Runner	Khaled Hosseini	Fiction	friendship guilt afghanistan redemption	4.4	1
+43	Life of Pi	Yann Martel	Fiction	survival faith ocean journey	4.1	1
+44	The Book Thief	Markus Zusak	Fiction	war books germany friendship	4.8	1
+45	The Road	Cormac McCarthy	Fiction	post apocalypse survival father son	4.5	1
+46	The God of Small Things	Arundhati Roy	Fiction	india family caste memory	4.2	1
+47	The White Tiger	Aravind Adiga	Fiction	india class ambition society	4.9	1
+48	The Namesake	Jhumpa Lahiri	Fiction	immigration family identity culture	4.6	1
+49	A Fine Balance	Rohinton Mistry	Fiction	india friendship politics survival	4.3	1
+50	Wuthering Heights	Emily Bronte	Romance	love obsession gothic moors	4.0	1
+51	Love Story	Erich Segal	Romance	love tragedy relationship college	4.7	0
+52	The Notebook	Nicholas Sparks	Romance	love memory relationship devotion	4.4	1
+53	Me Before You	Jojo Moyes	Romance	love disability choices relationship	4.1	1
+54	Outlander	Diana Gabaldon	Romance	time travel scotland love history	4.8	1
+55	The Time Travelers Wife	Audrey Niffenegger	Romance	time travel love marriage	4.5	1
+56	The Bridges of Madison County	Robert James Waller	Romance	love choices marriage photography	4.2	1
+57	Call Me by Your Name	Andre Aciman	Romance	love summer italy identity	4.9	1
+58	The Rosie Project	Graeme Simsion	Romance	love comedy relationships science	4.6	1
+59	Red White and Royal Blue	Casey McQuiston	Romance	romance politics identity comedy	4.3	1
+60	The Fault in Our Stars	John Green	Romance	love illness youth grief	4.0	1
+61	The Princess Bride	William Goldman	Romance	adventure love fantasy comedy	4.7	1
+62	The English Patient	Michael Ondaatje	Romance	war love memory desert	4.4	1
+63	Doctor Zhivago	Boris Pasternak	Romance	russia revolution love history	4.1	1
+64	The Thorn Birds	Colleen McCullough	Romance	family love australia saga	4.8	1
+65	The Remains of the Day	Kazuo Ishiguro	Romance	memory duty love england	4.5	1
+66	Possession	A S Byatt	Romance	literature romance mystery academics	4.2	1
+67	The End of the Affair	Graham Greene	Romance	love jealousy faith london	4.9	1
+68	Normal People	Sally Rooney	Romance	relationships class ireland youth	4.6	0
+69	The Flatshare	Beth OLeary	Romance	romance london roommates comedy	4.3	1
+70	And Then There Were None	Agatha Christie	Mystery	island murder suspects mystery	4.0	1
+71	The Girl with the Dragon Tattoo	Stieg Larsson	Mystery	investigation crime journalist hacker	4.7	1
+72	The Big Sleep	Raymond Chandler	Mystery	detective noir crime los angeles	4.4	1
+73	The Maltese Falcon	Dashiell Hammett	Mystery	detective noir crime treasure	4.1	1
+74	In the Woods	Tana French	Mystery	detective ireland murder psychology	4.8	1
+75	The No 1 Ladies Detective Agency	Alexander McCall Smith	Mystery	detective botswana community mystery	4.5	1
+76	The Cuckoos Calling	Robert Galbraith	Mystery	detective london investigation crime	4.2	1
+77	The Woman in White	Wilkie Collins	Mystery	victorian secrets identity suspense	4.9	1
+78	The Name of the Rose	Umberto Eco	Mystery	monastery murder books medieval	4.6	1
+79	The Alienist	Caleb Carr	Mystery	historical crime psychology investigation	4.3	1
+80	The Sweetness at the Bottom of the Pie	Alan Bradley	Mystery	young detective chemistry murder	4.0	1
+81	Magpie Murders	Anthony Horowitz	Mystery	books murder detective puzzle	4.7	1
+82	The Thursday Murder Club	Richard Osman	Mystery	retirement village murder investigation	4.4	1
+83	The Devotion of Suspect X	Keigo Higashino	Mystery	crime mathematics detective japan	4.1	1
+84	The Dry	Jane Harper	Mystery	australia murder drought secrets	4.8	1
+85	The Seven Deaths of Evelyn Hardcastle	Stuart Turton	Mystery	time loop murder puzzle	4.5	0
+86	The Snowman	Jo Nesbo	Mystery	detective serial killer norway	4.2	1
+87	The Bat	Mary Roberts Rinehart	Mystery	mansion crime suspense mystery	4.9	1
+88	The Westing Game	Ellen Raskin	Mystery	inheritance puzzle mystery young adult	4.6	1
+89	The Exorcist	William Peter Blatty	Horror	possession supernatural horror faith	4.3	1
+90	The Haunting of Hill House	Shirley Jackson	Horror	haunted house psychological supernatural	4.0	1
+91	Rosemarys Baby	Ira Levin	Horror	occult pregnancy paranoia horror	4.7	1
+92	The Woman in Black	Susan Hill	Horror	ghost gothic england haunting	4.4	1
+93	The Turn of the Screw	Henry James	Horror	ghost governess psychological gothic	4.1	1
+94	Bird Box	Josh Malerman	Horror	apocalypse fear survival unseen	4.8	1
+95	The Ruins	Scott Smith	Horror	survival jungle terror horror	4.5	1
+96	Let the Right One In	John Ajvide Lindqvist	Horror	vampire friendship sweden horror	4.2	1
+97	The Terror	Dan Simmons	Horror	arctic expedition survival supernatural	4.9	1
+98	House of Leaves	Mark Z Danielewski	Horror	house labyrinth experimental horror	4.6	1
+99	The Fisherman	John Langan	Horror	grief cosmic horror fishing	4.3	1
+100	The Only Good Indians	Stephen Graham Jones	Horror	revenge indigenous supernatural horror	4.0	1
+101	Mexican Gothic	Silvia Moreno Garcia	Horror	gothic mexico mansion supernatural	4.7	1
+102	The Troop	Nick Cutter	Horror	island parasite survival horror	4.4	0
+103	The Cabin at the End of the World	Paul Tremblay	Horror	cabin apocalypse suspense horror	4.1	1
+104	The Ritual	Adam Nevill	Horror	forest cult survival supernatural	4.8	1
+105	The Amityville Horror	Jay Anson	Horror	haunted house paranormal horror	4.5	1
+106	Something Wicked This Way Comes	Ray Bradbury	Horror	carnival dark fantasy childhood	4.2	1
+107	The Monk	Matthew Lewis	Horror	gothic monastery temptation supernatural	4.9	1
+108	The Castle of Otranto	Horace Walpole	Horror	gothic castle supernatural classic	4.6	1
+109	Neuromancer	William Gibson	Science Fiction	cyberpunk ai hacking future	4.3	1
+110	Snow Crash	Neal Stephenson	Science Fiction	cyberpunk virtual reality technology	4.0	1
+111	The Left Hand of Darkness	Ursula K Le Guin	Science Fiction	planet gender diplomacy future	4.7	1
+112	The Martian	Andy Weir	Science Fiction	mars survival science space	4.4	1
+113	Ready Player One	Ernest Cline	Science Fiction	virtual reality gaming future	4.1	1
+114	Enders Game	Orson Scott Card	Science Fiction	space war strategy children	4.8	1
+115	The Three Body Problem	Liu Cixin	Science Fiction	aliens physics china civilization	4.5	1
+116	The Forever War	Joe Haldeman	Science Fiction	space war time military	4.2	1
+117	Do Androids Dream of Electric Sheep	Philip K Dick	Science Fiction	android identity dystopia future	4.9	1
+118	Solaris	Stanislaw Lem	Science Fiction	planet consciousness space psychology	4.6	1
+119	A Canticle for Leibowitz	Walter M Miller Jr	Science Fiction	post apocalypse religion civilization	4.3	0
+120	The Stars My Destination	Alfred Bester	Science Fiction	space revenge teleportation future	4.0	1
+121	Childhoods End	Arthur C Clarke	Science Fiction	aliens humanity evolution future	4.7	1
+122	The Handmaids Tale	Margaret Atwood	Science Fiction	dystopia women politics society	4.4	1
+123	Station Eleven	Emily St John Mandel	Science Fiction	pandemic survival art future	4.1	1
+124	The Power	Naomi Alderman	Science Fiction	power gender society dystopia	4.8	1
+125	Ancillary Justice	Ann Leckie	Science Fiction	ai empire identity space	4.5	1
+126	Red Mars	Kim Stanley Robinson	Science Fiction	mars colonization politics science	4.2	1
+127	Old Mans War	John Scalzi	Science Fiction	space military aging future	4.9	1
+128	A Game of Thrones	George R R Martin	Fantasy	kingdom politics dragons fantasy	4.6	1
+129	The Name of the Wind	Patrick Rothfuss	Fantasy	magic music hero university	4.3	1
+130	The Way of Kings	Brandon Sanderson	Fantasy	war magic epic world	4.0	1
+131	The Lion the Witch and the Wardrobe	C S Lewis	Fantasy	narnia magic adventure children	4.7	1
+132	The Last Unicorn	Peter S Beagle	Fantasy	unicorn magic journey fantasy	4.4	1
+133	Jonathan Strange and Mr Norrell	Susanna Clarke	Fantasy	magic england history fantasy	4.1	1
+134	The Once and Future King	T H White	Fantasy	arthur legend magic england	4.8	1
+135	The Golden Compass	Philip Pullman	Fantasy	parallel worlds adventure daemons	4.5	1
+136	Eragon	Christopher Paolini	Fantasy	dragon magic adventure hero	4.2	0
+137	The Priory of the Orange Tree	Samantha Shannon	Fantasy	dragons queens magic epic	4.9	1
+138	The Poppy War	R F Kuang	Fantasy	war magic empire history	4.6	1
+139	The Fifth Season	N K Jemisin	Fantasy	apocalypse magic earth society	4.3	1
+140	The Bear and the Nightingale	Katherine Arden	Fantasy	russia folklore winter magic	4.0	1
+141	The Lies of Locke Lamora	Scott Lynch	Fantasy	thieves city heist fantasy	4.7	1
+142	The Blade Itself	Joe Abercrombie	Fantasy	war antiheroes magic fantasy	4.4	1
+143	The Black Company	Glen Cook	Fantasy	mercenaries war dark fantasy	4.1	1
+144	The Dragonbone Chair	Tad Williams	Fantasy	kingdom quest magic epic	4.8	1
+145	The Colour of Magic	Terry Pratchett	Fantasy	discworld comedy magic adventure	4.5	1
+146	The Mists of Avalon	Marion Zimmer Bradley	Fantasy	arthur women legend magic	4.2	1
+147	Guns Germs and Steel	Jared Diamond	History	civilization geography technology history	4.9	1
+148	A Peoples History of the United States	Howard Zinn	History	america politics society history	4.6	1
+149	The Silk Roads	Peter Frankopan	History	trade asia europe world history	4.3	1
+150	SPQR	Mary Beard	History	rome empire politics ancient	4.0	1
+151	The Rise and Fall of the Third Reich	William L Shirer	History	germany nazi war history	4.7	1
+152	Team of Rivals	Doris Kearns Goodwin	History	lincoln america politics leadership	4.4	1
+153	The Guns of August	Barbara W Tuchman	History	world war one europe military	4.1	0
+154	The Crusades	Thomas Asbridge	History	crusades medieval religion war	4.8	1
+155	The Wright Brothers	David McCullough	History	aviation america invention history	4.5	1
+156	The Warmth of Other Suns	Isabel Wilkerson	History	migration america society history	4.2	1
+157	Postwar	Tony Judt	History	europe twentieth century politics	4.9	1
+158	The Anarchy	William Dalrymple	History	india east india company empire	4.6	1
+159	India After Gandhi	Ramachandra Guha	History	india democracy politics independence	4.3	1
+160	The Discovery of India	Jawaharlal Nehru	History	india culture civilization history	4.0	1
+161	A History of the World in 100 Objects	Neil MacGregor	History	objects culture world history	4.7	1
+162	The Sleepwalkers	Christopher Clark	History	world war one europe diplomacy	4.4	1
+163	The Plantagenets	Dan Jones	History	england kings medieval history	4.1	1
+164	The Romanovs	Simon Sebag Montefiore	History	russia dynasty empire history	4.8	1
+165	The Great Sea	David Abulafia	History	mediterranean trade civilization history	4.5	1
+166	Long Walk to Freedom	Nelson Mandela	Biography	south africa leadership freedom memoir	4.2	1
+167	The Diary of a Young Girl	Anne Frank	Biography	war diary holocaust youth	4.9	1
+168	Becoming	Michelle Obama	Biography	memoir family leadership america	4.6	1
+169	I Am Malala	Malala Yousafzai	Biography	education pakistan activism memoir	4.3	1
+170	The Story of My Experiments with Truth	Mahatma Gandhi	Biography	india freedom ethics autobiography	4.0	0
+171	Alexander Hamilton	Ron Chernow	Biography	america politics founding biography	4.7	1
+172	Open	Andre Agassi	Biography	tennis sport memoir career	4.4	1
+173	Educated	Tara Westover	Biography	education family memoir resilience	4.1	1
+174	When Breath Becomes Air	Paul Kalanithi	Biography	medicine mortality memoir life	4.8	1
+175	Born a Crime	Trevor Noah	Biography	south africa comedy childhood memoir	4.5	1
+176	Shoe Dog	Phil Knight	Biography	nike business entrepreneur memoir	4.2	1
+177	Just Kids	Patti Smith	Biography	music art new york memoir	4.9	1
+178	Kitchen Confidential	Anthony Bourdain	Biography	food chef memoir restaurant	4.6	1
+179	The Autobiography of Benjamin Franklin	Benjamin Franklin	Biography	america invention politics autobiography	4.3	1
+180	Personal History	Katharine Graham	Biography	journalism washington memoir leadership	4.0	1
+181	The Glass Castle	Jeannette Walls	Biography	family childhood memoir resilience	4.7	1
+182	Wild	Cheryl Strayed	Biography	hiking grief memoir journey	4.4	1
+183	Into the Wild	Jon Krakauer	Biography	travel wilderness biography adventure	4.1	1
+184	Surely Youre Joking Mr Feynman	Richard Feynman	Biography	physics science stories memoir	4.8	1
+185	The 7 Habits of Highly Effective People	Stephen R Covey	Self-Help	habits effectiveness leadership growth	4.5	1
+186	How to Win Friends and Influence People	Dale Carnegie	Self-Help	communication relationships success people	4.2	1
+187	Think and Grow Rich	Napoleon Hill	Self-Help	success mindset goals wealth	4.9	0
+188	The Power of Now	Eckhart Tolle	Self-Help	mindfulness presence awareness life	4.6	1
+189	The Subtle Art of Not Giving a Fck	Mark Manson	Self-Help	values responsibility happiness growth	4.3	1
+190	Deep Work	Cal Newport	Self-Help	focus productivity work concentration	4.0	1
+191	Mindset	Carol Dweck	Self-Help	growth mindset learning psychology	4.7	1
+192	The Four Agreements	Don Miguel Ruiz	Self-Help	beliefs freedom happiness wisdom	4.4	1
+193	Man's Search for Meaning	Viktor E Frankl	Self-Help	meaning resilience psychology survival	4.1	1
+194	The Miracle Morning	Hal Elrod	Self-Help	morning habits productivity growth	4.8	1
+195	Essentialism	Greg McKeown	Self-Help	focus priorities productivity simplicity	4.5	1
+196	Grit	Angela Duckworth	Self-Help	perseverance passion success psychology	4.2	1
+197	The Happiness Project	Gretchen Rubin	Self-Help	happiness habits life improvement	4.9	1
+198	Make Your Bed	William H McRaven	Self-Help	discipline habits leadership life	4.6	1
+199	The Mountain Is You	Brianna Wiest	Self-Help	self sabotage growth healing mindset	4.3	1
+200	The One Thing	Gary Keller	Self-Help	focus productivity goals success	4.0	1
+201	Who Moved My Cheese	Spencer Johnson	Self-Help	change work mindset adaptation	4.7	1
+202	The Gifts of Imperfection	Brene Brown	Self-Help	vulnerability courage self acceptance	4.4	1
+203	The 5 AM Club	Robin Sharma	Self-Help	morning productivity leadership habits	4.1	1
+204	Eat That Frog	Brian Tracy	Self-Help	productivity priorities time management	4.8	0
+205	The Pragmatic Programmer	Andrew Hunt	Technology	programming software development engineering	4.5	1
+206	Design Patterns	Erich Gamma	Technology	software patterns object oriented design	4.2	1
+207	Code Complete	Steve McConnell	Technology	programming construction software engineering	4.9	1
+208	The Mythical Man Month	Frederick Brooks	Technology	software project management engineering	4.6	1
+209	Structure and Interpretation of Computer Programs	Harold Abelson	Technology	programming computer science abstraction	4.3	1
+210	Computer Networks	Andrew S Tanenbaum	Technology	networks protocols computer technology	4.0	1
+211	Artificial Intelligence A Modern Approach	Stuart Russell	Technology	artificial intelligence algorithms agents	4.7	1
+212	The C Programming Language	Brian Kernighan	Technology	c programming systems language	4.4	1
+213	Refactoring	Martin Fowler	Technology	software design refactoring code	4.1	1
+214	Working Effectively with Legacy Code	Michael Feathers	Technology	legacy software testing code	4.8	1
+215	Domain Driven Design	Eric Evans	Technology	software domain architecture design	4.5	1
+216	Dont Make Me Think	Steve Krug	Technology	usability web design user experience	4.2	1
+217	The Phoenix Project	Gene Kim	Technology	devops software operations business	4.9	1
+218	Algorithms	Robert Sedgewick	Technology	algorithms data structures programming	4.6	1
+219	Database System Concepts	Abraham Silberschatz	Technology	database sql systems computer	4.3	1
+220	Computer Organization and Design	David Patterson	Technology	computer architecture hardware systems	4.0	1
+221	Operating System Concepts	Peter B Galvin	Technology	operating systems processes memory	4.7	0
+222	Compilers Principles Techniques and Tools	Alfred V Aho	Technology	compiler programming languages algorithms	4.4	1
+223	You Dont Know JS	Kyle Simpson	Technology	javascript programming web language	4.1	1
+224	Hackers and Painters	Paul Graham	Technology	programming startups technology essays	4.8	1
+225	Cosmos	Carl Sagan	Science	space universe astronomy science	4.5	1
+226	The Selfish Gene	Richard Dawkins	Science	evolution genetics biology science	4.2	1
+227	The Gene	Siddhartha Mukherjee	Science	genetics medicine history science	4.9	1
+228	The Immortal Life of Henrietta Lacks	Rebecca Skloot	Science	medicine cells ethics science	4.6	1
+229	Silent Spring	Rachel Carson	Science	environment ecology pesticides science	4.3	1
+230	The Double Helix	James D Watson	Science	dna biology discovery science	4.0	1
+231	The Elegant Universe	Brian Greene	Science	physics strings universe science	4.7	1
+232	The Sixth Extinction	Elizabeth Kolbert	Science	extinction climate ecology science	4.4	1
+233	The Hidden Life of Trees	Peter Wohlleben	Science	trees forest ecology nature	4.1	1
+234	Why We Sleep	Matthew Walker	Science	sleep neuroscience health science	4.8	1
+235	The Body	Bill Bryson	Science	human body biology science	4.5	1
+236	Astrophysics for People in a Hurry	Neil deGrasse Tyson	Science	space astrophysics universe science	4.2	1
+237	The Order of Time	Carlo Rovelli	Science	physics time quantum science	4.9	1
+238	Entangled Life	Merlin Sheldrake	Science	fungi biology ecology science	4.6	0
+239	Other Minds	Peter Godfrey Smith	Science	octopus intelligence evolution science	4.3	1
+240	The Disappearing Spoon	Sam Kean	Science	chemistry elements periodic table	4.0	1
+241	The Man Who Mistook His Wife for a Hat	Oliver Sacks	Science	neurology brain medicine cases	4.7	1
+242	The Republic	Plato	Philosophy	justice politics ethics philosophy	4.4	1
+243	Nicomachean Ethics	Aristotle	Philosophy	ethics virtue happiness philosophy	4.1	1
+244	Beyond Good and Evil	Friedrich Nietzsche	Philosophy	morality values philosophy critique	4.8	1
+245	The Stranger	Albert Camus	Philosophy	absurdism alienation meaning philosophy	4.5	1
+246	Being and Time	Martin Heidegger	Philosophy	existence being time philosophy	4.2	1
+247	Critique of Pure Reason	Immanuel Kant	Philosophy	reason knowledge metaphysics philosophy	4.9	1
+248	The Second Sex	Simone de Beauvoir	Philosophy	women society existentialism philosophy	4.6	1
+249	Walden	Henry David Thoreau	Philosophy	nature simplicity society reflection	4.3	1
+250	Tao Te Ching	Lao Tzu	Philosophy	tao wisdom balance philosophy	4.0	1
+251	Letters from a Stoic	Seneca	Philosophy	stoicism wisdom ethics life	4.7	1
+252	The Prince	Niccolo Machiavelli	Philosophy	politics power leadership philosophy	4.4	1
+253	Fear and Trembling	Soren Kierkegaard	Philosophy	faith ethics existence philosophy	4.1	1
+254	The Consolations of Philosophy	Alain de Botton	Philosophy	wisdom life philosophy happiness	4.8	1
+255	Zen and the Art of Motorcycle Maintenance	Robert M Pirsig	Philosophy	quality life journey philosophy	4.5	0
+256	The Problems of Philosophy	Bertrand Russell	Philosophy	knowledge reality philosophy reason	4.2	1
+257	On Liberty	John Stuart Mill	Philosophy	freedom society politics philosophy	4.9	1
+258	The Analects	Confucius	Philosophy	ethics wisdom society philosophy	4.6	1
+259	The Book of Joy	Dalai Lama	Philosophy	joy compassion wisdom life	4.3	1
+260	Justice	Michael Sandel	Philosophy	ethics justice society philosophy	4.0	1
+261	Good to Great	Jim Collins	Business	management leadership companies strategy	4.7	1
+262	The Lean Startup	Eric Ries	Business	startup innovation lean entrepreneurship	4.4	1
+263	Start with Why	Simon Sinek	Business	leadership purpose business motivation	4.1	1
+264	Rich Dad Poor Dad	Robert Kiyosaki	Business	money finance investing business	4.8	1
+265	The Intelligent Investor	Benjamin Graham	Business	investing value finance markets	4.5	1
+266	Principles	Ray Dalio	Business	principles management investing life	4.2	1
+267	Blue Ocean Strategy	W Chan Kim	Business	strategy markets innovation business	4.9	1
+268	The Hard Thing About Hard Things	Ben Horowitz	Business	startup leadership management entrepreneurship	4.6	1
+269	Measure What Matters	John Doerr	Business	okr goals management business	4.3	1
+270	The Innovators Dilemma	Clayton Christensen	Business	innovation disruption business strategy	4.0	1
+271	Rework	Jason Fried	Business	startup work productivity business	4.7	1
+272	Built to Last	Jerry Porras	Business	companies management leadership business	4.4	0
+273	The E Myth Revisited	Michael Gerber	Business	small business entrepreneurship systems	4.1	1
+274	Never Split the Difference	Chris Voss	Business	negotiation communication business	4.8	1
+275	The Personal MBA	Josh Kaufman	Business	business management marketing finance	4.5	1
+276	Influence	Robert Cialdini	Business	persuasion psychology marketing business	4.2	1
+277	Thinking Fast and Slow	Daniel Kahneman	Business	decision psychology economics thinking	4.9	1
+278	Freakonomics	Steven Levitt	Business	economics incentives data society	4.6	1
+279	The Black Swan	Nassim Nicholas Taleb	Business	risk uncertainty finance probability	4.3	1
+280	Barbarians at the Gate	Bryan Burrough	Business	finance takeover wall street business	4.0	1
+281	Leaves of Grass	Walt Whitman	Poetry	america nature self poetry	4.7	1
+282	The Waste Land	T S Eliot	Poetry	modernism society fragmentation poetry	4.4	1
+283	Twenty Love Poems and a Song of Despair	Pablo Neruda	Poetry	love desire loss poetry	4.1	1
+284	The Complete Poems	Emily Dickinson	Poetry	death nature love poetry	4.8	1
+285	The Prophet	Kahlil Gibran	Poetry	love life wisdom poetic	4.5	1
+286	Devotions	Mary Oliver	Poetry	nature life reflection poetry	4.2	1
+287	Ariel	Sylvia Plath	Poetry	identity emotion death poetry	4.9	1
+288	Night Sky with Exit Wounds	Ocean Vuong	Poetry	identity war family poetry	4.6	1
+289	Citizen	Claudia Rankine	Poetry	race society identity poetry	4.3	0
+290	The Essential Rumi	Rumi	Poetry	love spirituality mysticism poetry	4.0	1
+291	Howl	Allen Ginsberg	Poetry	beat society rebellion poetry	4.7	1
+292	The Collected Poems	W B Yeats	Poetry	ireland myth love poetry	4.4	1
+293	Selected Poems	Robert Frost	Poetry	nature america life poetry	4.1	1
+294	Birthday Letters	Ted Hughes	Poetry	love memory grief poetry	4.8	1
+295	The Odyssey	Homer	Poetry	epic journey mythology poetry	4.5	1
+296	Paradise Lost	John Milton	Poetry	epic religion fall poetry	4.2	1
+297	The Divine Comedy	Dante Alighieri	Poetry	afterlife journey religion poetry	4.9	1
+298	Gitanjali	Rabindranath Tagore	Poetry	spirituality nature devotion poetry	4.6	1
+299	The Essential Haiku	Robert Hass	Poetry	haiku nature seasons poetry	4.3	1
+300	The Girl on the Train	Paula Hawkins	Thriller	train mystery crime suspense	4.0	1
