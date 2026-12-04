@@ -9,8 +9,6 @@
 #include "../include/sort.h"
 #include "../include/recommendation.h"
 #include "../include/string_matching.h"
-#include "../include/graph.h"
-#include "../include/benchmark.h"
 
 
 /* =========================================================
@@ -49,7 +47,7 @@
 /* =========================================================
    CONTROL IDS
    ========================================================= */
-/* 11 Sidebar Navigation Items */
+/* 8 Sidebar Navigation Items */
 #define ID_DASHBOARD        101
 #define ID_BROWSE           102
 #define ID_SEARCH_PAGE      103
@@ -58,9 +56,6 @@
 #define ID_BORROWED         106
 #define ID_HISTORY          107
 #define ID_RECENT           108
-#define ID_ALGORITHMS       109
-#define ID_BENCHMARK        110
-#define ID_SCENARIOS        111
 
 /* Dashboard & Smart Search */
 #define ID_SEARCH_BOX       201
@@ -89,22 +84,6 @@
 #define ID_FIND_SIMILAR     233
 #define ID_BORROW_BOOK      234
 
-/* Algorithm Lab */
-#define ID_LAB_MERGE        301
-#define ID_LAB_QUICK        302
-#define ID_LAB_ITER_BIN     303
-#define ID_LAB_REC_BIN      304
-#define ID_LAB_KMP          305
-#define ID_LAB_RABIN        306
-#define ID_LAB_DIJKSTRA     307
-
-/* Benchmarks & Scenarios */
-#define ID_RUN_BENCHMARK    401
-#define ID_SCEN_NORMAL      402
-#define ID_SCEN_CAPACITY    403
-#define ID_SCEN_STRESS      404
-#define ID_CAP_LIMIT_COMBO  405
-
 
 /* =========================================================
    DATA STRUCTURES
@@ -120,36 +99,6 @@ typedef struct
     int recent[MAX_RECENT];
     int recentCount;
 } UserSession;
-
-typedef struct
-{
-    char name[64];
-    char purpose[160];
-    char inputSize[64];
-    char execTime[64];
-    char timeComplex[64];
-    char spaceComplex[64];
-    char status[64];
-    char resultText[1024];
-} AlgoLabReport;
-
-typedef struct
-{
-    int size;
-    double mergeMs;
-    double quickMs;
-    char winner[32];
-} BenchmarkRow;
-
-typedef struct
-{
-    char title[96];
-    char status[64];
-    char datasetInfo[64];
-    char algorithmInfo[96];
-    char execTime[64];
-    char details[1200];
-} ScenarioReport;
 
 typedef struct
 {
@@ -207,16 +156,6 @@ char midBannerInfo[256] = "";
 char listHeaderTitle[128] = "Library Collection";
 char detailsStatusText[256] = "Select a book from the list to view details.";
 
-/* Lab / Benchmark / Scenario state */
-AlgoLabReport labReport;
-int labHasResult = 0;
-
-BenchmarkRow benchRows[5];
-int benchHasRun = 0;
-
-ScenarioReport scenReport;
-int scenHasResult = 0;
-
 /* Window & Control Handles */
 HWND mainWindow = NULL;
 HWND searchBox = NULL;
@@ -227,7 +166,6 @@ HWND ratingCombo = NULL;
 HWND availCombo = NULL;
 HWND sortFieldCombo = NULL;
 HWND sortAlgoCombo = NULL;
-HWND capLimitCombo = NULL;
 HWND bookList = NULL;
 
 /* Fonts & Brushes */
@@ -254,14 +192,6 @@ void lowerCopy(const char *src, char *dst, int size)
         dst[i++] = c;
     }
     dst[i] = '\0';
-}
-
-int containsText(const char *text, const char *query)
-{
-    char lt[400], lq[200];
-    lowerCopy(text, lt, sizeof(lt));
-    lowerCopy(query, lq, sizeof(lq));
-    return strstr(lt, lq) != NULL;
 }
 
 void formatKeywordsPretty(const char *src, char *dst, int size)
@@ -382,11 +312,6 @@ void recordRecentlyViewed(int id)
         session.recent[0] = id;
         if (session.recentCount < MAX_RECENT) session.recentCount++;
     }
-}
-
-int isFullWidthPage(int navId)
-{
-    return (navId == ID_ALGORITHMS || navId == ID_BENCHMARK || navId == ID_SCENARIOS);
 }
 
 
@@ -628,7 +553,7 @@ void computeLayout(int cw, int ch, Layout *L)
     L->contentRight = L->contentX + L->contentW;
 
     L->sidebarPillY = ch - 54;
-    if (L->sidebarPillY < 556) L->sidebarPillY = 556;
+    if (L->sidebarPillY < 430) L->sidebarPillY = 430;
 
     L->bookArtX = L->contentRight - 174;
     L->bookArtY = 8;
@@ -740,31 +665,6 @@ void layoutControls(HWND hwnd)
     /* Banner single right action button */
     MoveWindow(GetDlgItem(hwnd, ID_BANNER_ACTION), L.contentRight - 18 - 170, 276, 170, 40, TRUE);
 
-    /* Algorithm Lab 2-row button bar */
-    int labGap = 10;
-    int labW4 = (L.contentW - 36 - 3 * labGap) / 4;
-    int labX = L.contentX + 18;
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_MERGE),    labX + 0 * (labW4 + labGap), 252, labW4, 38, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_QUICK),    labX + 1 * (labW4 + labGap), 252, labW4, 38, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_ITER_BIN), labX + 2 * (labW4 + labGap), 252, labW4, 38, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_REC_BIN),  labX + 3 * (labW4 + labGap), 252, labW4, 38, TRUE);
-
-    int labW3 = (L.contentW - 36 - 2 * labGap) / 3;
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_KMP),      labX + 0 * (labW3 + labGap), 298, labW3, 38, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_RABIN),    labX + 1 * (labW3 + labGap), 298, labW3, 38, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_LAB_DIJKSTRA), labX + 2 * (labW3 + labGap), 298, labW3, 38, TRUE);
-
-    /* Benchmarks Run button */
-    MoveWindow(GetDlgItem(hwnd, ID_RUN_BENCHMARK), L.contentRight - 18 - 220, 274, 220, 42, TRUE);
-
-    /* Scenarios controls */
-    int scW = (L.contentW - 36 - 140 - 3 * 12) / 3;
-    if (scW < 150) scW = 150;
-    MoveWindow(GetDlgItem(hwnd, ID_SCEN_NORMAL),   labX,                    274, scW, 42, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_SCEN_CAPACITY), labX + scW + 12,         274, scW, 42, TRUE);
-    MoveWindow(capLimitCombo,                      labX + 2 * scW + 66,     280, 68, 180, TRUE);
-    MoveWindow(GetDlgItem(hwnd, ID_SCEN_STRESS),   L.contentRight - 18 - scW, 274, scW, 42, TRUE);
-
     /* Book list & Book Details 4 buttons */
     MoveWindow(bookList, L.listX, L.listY, L.listW, L.listH, TRUE);
 
@@ -815,11 +715,7 @@ void updatePageControlVisibility(HWND hwnd)
     int isBor    = (activeNavId == ID_BORROWED);
     int isHist   = (activeNavId == ID_HISTORY);
     int isRecent = (activeNavId == ID_RECENT);
-    int isLab    = (activeNavId == ID_ALGORITHMS);
-    int isBench  = (activeNavId == ID_BENCHMARK);
-    int isScen   = (activeNavId == ID_SCENARIOS);
 
-    int showBooksView = !isFullWidthPage(activeNavId);
     int showBannerBtn = (isRec || isFav || isBor || isHist || isRecent);
 
     ShowWindow(searchBox,                          (isDash || isSearch) ? SW_SHOW : SW_HIDE);
@@ -844,27 +740,6 @@ void updatePageControlVisibility(HWND hwnd)
     else if (isBor)    SetWindowText(bannerBtn, "Return All Books");
     else if (isHist)   SetWindowText(bannerBtn, "Clear History");
     else if (isRecent) SetWindowText(bannerBtn, "Clear Recent");
-
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_MERGE),    isLab ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_QUICK),    isLab ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_ITER_BIN), isLab ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_REC_BIN),  isLab ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_KMP),      isLab ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_RABIN),    isLab ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_LAB_DIJKSTRA), isLab ? SW_SHOW : SW_HIDE);
-
-    ShowWindow(GetDlgItem(hwnd, ID_RUN_BENCHMARK), isBench ? SW_SHOW : SW_HIDE);
-
-    ShowWindow(GetDlgItem(hwnd, ID_SCEN_NORMAL),   isScen ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_SCEN_CAPACITY), isScen ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_SCEN_STRESS),   isScen ? SW_SHOW : SW_HIDE);
-    ShowWindow(capLimitCombo,                      isScen ? SW_SHOW : SW_HIDE);
-
-    ShowWindow(bookList,                          showBooksView ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_ADD_HISTORY),  showBooksView ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_ADD_FAVORITE), showBooksView ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_FIND_SIMILAR), showBooksView ? SW_SHOW : SW_HIDE);
-    ShowWindow(GetDlgItem(hwnd, ID_BORROW_BOOK),  showBooksView ? SW_SHOW : SW_HIDE);
 }
 
 
@@ -996,47 +871,6 @@ void drawEyeIcon(HDC hdc, int cx, int cy, COLORREF color)
     HGDIOBJ oldB = SelectObject(hdc, GetStockObject(NULL_BRUSH));
     Ellipse(hdc, cx - 9, cy - 5, cx + 9, cy + 5);
     Ellipse(hdc, cx - 3, cy - 3, cx + 3, cy + 3);
-    SelectObject(hdc, oldB);
-    SelectObject(hdc, oldP);
-    DeleteObject(pen);
-}
-
-void drawCodeIcon(HDC hdc, int cx, int cy, COLORREF color)
-{
-    HPEN pen = CreatePen(PS_SOLID, 2, color);
-    HGDIOBJ oldP = SelectObject(hdc, pen);
-    MoveToEx(hdc, cx - 4, cy - 4, NULL); LineTo(hdc, cx - 9, cy); LineTo(hdc, cx - 4, cy + 4);
-    MoveToEx(hdc, cx + 2, cy - 5, NULL); LineTo(hdc, cx - 2, cy + 5);
-    MoveToEx(hdc, cx + 4, cy - 4, NULL); LineTo(hdc, cx + 9, cy); LineTo(hdc, cx + 4, cy + 4);
-    SelectObject(hdc, oldP);
-    DeleteObject(pen);
-}
-
-void drawChartIcon(HDC hdc, int cx, int cy, COLORREF color)
-{
-    HBRUSH brush = CreateSolidBrush(color);
-    RECT b1 = {cx - 8, cy + 1, cx - 5, cy + 7};
-    RECT b2 = {cx - 3, cy - 2, cx,     cy + 7};
-    RECT b3 = {cx + 2, cy - 5, cx + 5, cy + 7};
-    RECT b4 = {cx + 6, cy - 8, cx + 9, cy + 7};
-    FillRect(hdc, &b1, brush);
-    FillRect(hdc, &b2, brush);
-    FillRect(hdc, &b3, brush);
-    FillRect(hdc, &b4, brush);
-    DeleteObject(brush);
-}
-
-void drawGearIcon(HDC hdc, int cx, int cy, COLORREF color)
-{
-    HPEN pen = CreatePen(PS_SOLID, 2, color);
-    HGDIOBJ oldP = SelectObject(hdc, pen);
-    HGDIOBJ oldB = SelectObject(hdc, GetStockObject(NULL_BRUSH));
-    MoveToEx(hdc, cx, cy - 8, NULL); LineTo(hdc, cx, cy - 5);
-    MoveToEx(hdc, cx, cy + 5, NULL); LineTo(hdc, cx, cy + 8);
-    MoveToEx(hdc, cx - 8, cy, NULL); LineTo(hdc, cx - 5, cy);
-    MoveToEx(hdc, cx + 5, cy, NULL); LineTo(hdc, cx + 8, cy);
-    Ellipse(hdc, cx - 5, cy - 5, cx + 6, cy + 6);
-    Ellipse(hdc, cx - 2, cy - 2, cx + 3, cy + 3);
     SelectObject(hdc, oldB);
     SelectObject(hdc, oldP);
     DeleteObject(pen);
@@ -1204,9 +1038,6 @@ void drawSidebarButton(LPDRAWITEMSTRUCT dis)
         case ID_BORROWED:    drawBookmarkIcon(hdc, icx, icy, fg); break;
         case ID_HISTORY:     drawClockIcon(hdc, icx, icy, fg); break;
         case ID_RECENT:      drawEyeIcon(hdc, icx, icy, fg); break;
-        case ID_ALGORITHMS:  drawCodeIcon(hdc, icx, icy, fg); break;
-        case ID_BENCHMARK:   drawChartIcon(hdc, icx, icy, fg); break;
-        case ID_SCENARIOS:   drawGearIcon(hdc, icx, icy, fg); break;
     }
 
     char text[128];
@@ -1233,11 +1064,7 @@ void drawActionButton(LPDRAWITEMSTRUCT dis, COLORREF outerBg)
         id == ID_SHOW_ALL ||
         id == ID_BROWSE_RESET ||
         id == ID_FIND_SIMILAR ||
-        id == ID_BANNER_ACTION ||
-        id == ID_LAB_QUICK ||
-        id == ID_LAB_REC_BIN ||
-        id == ID_LAB_RABIN ||
-        id == ID_SCEN_CAPACITY
+        id == ID_BANNER_ACTION
     );
 
     HBRUSH outerBrush = CreateSolidBrush(outerBg);
@@ -2026,334 +1853,6 @@ void toggleBorrowAction(HWND hwnd)
 
 
 /* =========================================================
-   FEATURES 10, 11, 12: ALGORITHM LAB, BENCHMARKS, SCENARIOS
-   ========================================================= */
-void runAlgorithmLabAction(int actionId)
-{
-    labHasResult = 1;
-    memset(&labReport, 0, sizeof(labReport));
-
-    if (actionId == ID_LAB_MERGE || actionId == ID_LAB_QUICK)
-    {
-        int isQuick = (actionId == ID_LAB_QUICK);
-        Book *copy = malloc(bookCount * sizeof(Book));
-        if (!copy) return;
-        memcpy(copy, books, bookCount * sizeof(Book));
-
-        clock_t start = clock();
-        if (isQuick) quickSort(copy, 0, bookCount - 1);
-        else mergeSort(copy, 0, bookCount - 1);
-        double ms = ((double)(clock() - start) / CLOCKS_PER_SEC) * 1000.0;
-
-        snprintf(labReport.name, sizeof(labReport.name), "%s", isQuick ? "QUICK SORT" : "MERGE SORT");
-        snprintf(labReport.purpose, sizeof(labReport.purpose), "Alphabetical sorting of library books by title");
-        snprintf(labReport.inputSize, sizeof(labReport.inputSize), "%d Books", bookCount);
-        snprintf(labReport.execTime, sizeof(labReport.execTime), "%.4f ms", ms);
-        snprintf(labReport.timeComplex, sizeof(labReport.timeComplex), "%s", isQuick ? "Avg O(n log n), Worst O(n^2)" : "O(n log n)");
-        snprintf(labReport.spaceComplex, sizeof(labReport.spaceComplex), "%s", isQuick ? "O(log n)" : "O(n)");
-        snprintf(labReport.status, sizeof(labReport.status), "Completed Successfully");
-
-        snprintf(labReport.resultText, sizeof(labReport.resultText),
-                 "First 5 sorted titles:\n1. %s\n2. %s\n3. %s\n4. %s\n5. %s",
-                 bookCount > 0 ? copy[0].title : "-",
-                 bookCount > 1 ? copy[1].title : "-",
-                 bookCount > 2 ? copy[2].title : "-",
-                 bookCount > 3 ? copy[3].title : "-",
-                 bookCount > 4 ? copy[4].title : "-");
-        free(copy);
-    }
-    else if (actionId == ID_LAB_ITER_BIN || actionId == ID_LAB_REC_BIN)
-    {
-        int isRec = (actionId == ID_LAB_REC_BIN);
-        int targetId = (selectedBookIndex >= 0) ? books[selectedBookIndex].id : books[0].id;
-
-        Book *idSorted = malloc(bookCount * sizeof(Book));
-        if (!idSorted) return;
-        memcpy(idSorted, books, bookCount * sizeof(Book));
-        sortBooksArray(idSorted, bookCount, 4, 0);
-
-        clock_t start = clock();
-        int idx = isRec
-            ? recursiveBinarySearch(idSorted, 0, bookCount - 1, targetId)
-            : iterativeBinarySearch(idSorted, bookCount, targetId);
-        double ms = ((double)(clock() - start) / CLOCKS_PER_SEC) * 1000.0;
-
-        snprintf(labReport.name, sizeof(labReport.name), "%s", isRec ? "RECURSIVE BINARY SEARCH" : "ITERATIVE BINARY SEARCH");
-        snprintf(labReport.purpose, sizeof(labReport.purpose), "Logarithmic lookup of Book ID on sorted catalog");
-        snprintf(labReport.inputSize, sizeof(labReport.inputSize), "%d Books (Target ID: %d)", bookCount, targetId);
-        snprintf(labReport.execTime, sizeof(labReport.execTime), "%.4f ms", ms);
-        snprintf(labReport.timeComplex, sizeof(labReport.timeComplex), "O(log n)");
-        snprintf(labReport.spaceComplex, sizeof(labReport.spaceComplex), "%s", isRec ? "O(log n) call stack" : "O(1)");
-        snprintf(labReport.status, sizeof(labReport.status), idx != -1 ? "Book Found" : "Not Found");
-
-        if (idx != -1)
-            snprintf(labReport.resultText, sizeof(labReport.resultText),
-                     "Located at sorted index %d:\nID: %d\nTitle: %s\nAuthor: %s\nGenre: %s | Rating: %.1f",
-                     idx, idSorted[idx].id, idSorted[idx].title, idSorted[idx].author, idSorted[idx].genre, idSorted[idx].rating);
-        else
-            snprintf(labReport.resultText, sizeof(labReport.resultText), "Book ID %d was not found.", targetId);
-
-        free(idSorted);
-    }
-    else if (actionId == ID_LAB_KMP || actionId == ID_LAB_RABIN)
-    {
-        int isRabin = (actionId == ID_LAB_RABIN);
-        char query[120];
-        getSearchQuery(query, sizeof(query));
-        if (strlen(query) == 0) strcpy(query, "love");
-
-        char lq[120];
-        lowerCopy(query, lq, sizeof(lq));
-
-        int matches = 0;
-        char sample[512] = "";
-        int shown = 0;
-
-        clock_t start = clock();
-        for (int i = 0; i < bookCount; i++)
-        {
-            char lt[256], la[256], lk[400];
-            lowerCopy(books[i].title, lt, sizeof(lt));
-            lowerCopy(books[i].author, la, sizeof(la));
-            lowerCopy(books[i].keywords, lk, sizeof(lk));
-
-            int hit = isRabin
-                ? (rabinKarpSearch(lt, lq) || rabinKarpSearch(la, lq) || rabinKarpSearch(lk, lq))
-                : (kmpSearch(lt, lq) || kmpSearch(la, lq) || kmpSearch(lk, lq));
-
-            if (hit)
-            {
-                matches++;
-                if (shown < 4)
-                {
-                    char line[120];
-                    snprintf(line, sizeof(line), "- %s (%s)\n", books[i].title, books[i].genre);
-                    strncat(sample, line, sizeof(sample) - strlen(sample) - 1);
-                    shown++;
-                }
-            }
-        }
-        double ms = ((double)(clock() - start) / CLOCKS_PER_SEC) * 1000.0;
-
-        snprintf(labReport.name, sizeof(labReport.name), "%s", isRabin ? "RABIN-KARP PATTERN MATCHING" : "KMP PATTERN MATCHING");
-        snprintf(labReport.purpose, sizeof(labReport.purpose), "%s",
-                 isRabin ? "Rolling-hash substring search across titles, authors & keywords"
-                         : "Prefix-function (LPS) linear-time substring matching");
-        snprintf(labReport.inputSize, sizeof(labReport.inputSize), "%d Books (Pattern: \"%s\")", bookCount, query);
-        snprintf(labReport.execTime, sizeof(labReport.execTime), "%.4f ms", ms);
-        snprintf(labReport.timeComplex, sizeof(labReport.timeComplex), "%s", isRabin ? "Avg O(n + m), Worst O(nm)" : "O(n + m)");
-        snprintf(labReport.spaceComplex, sizeof(labReport.spaceComplex), "%s", isRabin ? "O(1)" : "O(m)");
-        snprintf(labReport.status, sizeof(labReport.status), "Completed Successfully");
-
-        snprintf(labReport.resultText, sizeof(labReport.resultText),
-                 "Total matches for \"%s\": %d\n\nSample Matches:\n%s",
-                 query, matches, shown > 0 ? sample : "None (enter a search term on Dashboard or Smart Search to test custom patterns).");
-    }
-    else if (actionId == ID_LAB_DIJKSTRA)
-    {
-        int id = (selectedBookIndex >= 0) ? books[selectedBookIndex].id : 5;
-        if (id != 1 && id != 2 && id != 5 && id != 6 && id != 19 && id != 21) id = 5;
-
-        clock_t start = clock();
-        dijkstraRecommendation(books, bookCount, id);
-        double ms = ((double)(clock() - start) / CLOCKS_PER_SEC) * 1000.0;
-
-        int bIdx = findBookIndexById(id);
-        snprintf(labReport.name, sizeof(labReport.name), "DIJKSTRA SHORTEST-PATH GRAPH");
-        snprintf(labReport.purpose, sizeof(labReport.purpose), "Weighted book-similarity graph recommendation");
-        snprintf(labReport.inputSize, sizeof(labReport.inputSize), "Start Node ID %d (%s)", id, bIdx != -1 ? books[bIdx].title : "Book");
-        snprintf(labReport.execTime, sizeof(labReport.execTime), "%.4f ms", ms);
-        snprintf(labReport.timeComplex, sizeof(labReport.timeComplex), "O(V^2) adjacency matrix");
-        snprintf(labReport.spaceComplex, sizeof(labReport.spaceComplex), "O(V^2)");
-        snprintf(labReport.status, sizeof(labReport.status), "Shortest Paths Computed");
-        snprintf(labReport.resultText, sizeof(labReport.resultText),
-                 "Executed backend dijkstraRecommendation() from Book ID %d (%s).\n"
-                 "Lower edge weights represent stronger book-to-book similarity.\n"
-                 "Tip: Select ID 1, 2, 5, 6, 19, or 21 in the library to test other graph anchor nodes.",
-                 id, bIdx != -1 ? books[bIdx].title : "Selected Book");
-    }
-
-    InvalidateRect(mainWindow, NULL, FALSE);
-}
-
-void runFullBenchmarks(void)
-{
-    int sizes[5] = {100, 300, 1000, 5000, 10000};
-
-    for (int s = 0; s < 5; s++)
-    {
-        int n = sizes[s];
-        Book *mData = malloc(n * sizeof(Book));
-        Book *qData = malloc(n * sizeof(Book));
-        if (!mData || !qData)
-        {
-            free(mData);
-            free(qData);
-            continue;
-        }
-
-        if (n <= bookCount)
-        {
-            memcpy(mData, books, n * sizeof(Book));
-        }
-        else
-        {
-            /* Deterministic shuffled permutation (7919 is coprime with all 5 sizes) */
-            for (int i = 0; i < n; i++)
-            {
-                int v = (i * 7919 + 104729) % n;
-                mData[i].id = v + 1;
-                snprintf(mData[i].title, sizeof(mData[i].title), "Benchmark Book %05d", v);
-                strcpy(mData[i].author, "Author");
-                strcpy(mData[i].genre, "General");
-                strcpy(mData[i].keywords, "benchmark");
-                mData[i].rating = 4.0f;
-                mData[i].available = 1;
-            }
-        }
-        memcpy(qData, mData, n * sizeof(Book));
-
-        clock_t t1 = clock();
-        mergeSort(mData, 0, n - 1);
-        double mMs = ((double)(clock() - t1) / CLOCKS_PER_SEC) * 1000.0;
-
-        clock_t t2 = clock();
-        quickSort(qData, 0, n - 1);
-        double qMs = ((double)(clock() - t2) / CLOCKS_PER_SEC) * 1000.0;
-
-        benchRows[s].size = n;
-        benchRows[s].mergeMs = mMs;
-        benchRows[s].quickMs = qMs;
-        if (mMs < qMs) strcpy(benchRows[s].winner, "Merge Sort");
-        else if (qMs < mMs) strcpy(benchRows[s].winner, "Quick Sort");
-        else strcpy(benchRows[s].winner, "Tie");
-
-        free(mData);
-        free(qData);
-    }
-
-    benchHasRun = 1;
-    InvalidateRect(mainWindow, NULL, FALSE);
-}
-
-void runScenarioAction(int scenId)
-{
-    scenHasResult = 1;
-    memset(&scenReport, 0, sizeof(scenReport));
-
-    if (scenId == ID_SCEN_NORMAL)
-    {
-        clock_t start = clock();
-        int tech = 0, prog = 0, avail = 0;
-        for (int i = 0; i < bookCount; i++)
-        {
-            if (strcmp(books[i].genre, "Technology") == 0) tech++;
-            if (containsText(books[i].keywords, "programming")) prog++;
-            if (books[i].available) avail++;
-        }
-        double ms = ((double)(clock() - start) / CLOCKS_PER_SEC) * 1000.0;
-
-        snprintf(scenReport.title, sizeof(scenReport.title), "SCENARIO 1 - NORMAL OPERATION");
-        snprintf(scenReport.status, sizeof(scenReport.status), "SUCCESS");
-        snprintf(scenReport.datasetInfo, sizeof(scenReport.datasetInfo), "%d Books across %d Genres", bookCount, uniqueGenreCount);
-        snprintf(scenReport.algorithmInfo, sizeof(scenReport.algorithmInfo), "Catalog Scan + Keyword Matching + Recommendation Readiness");
-        snprintf(scenReport.execTime, sizeof(scenReport.execTime), "%.4f ms", ms);
-        snprintf(scenReport.details, sizeof(scenReport.details),
-                 "Dataset loaded from data/books.csv successfully.\n"
-                 "- Available books right now: %d / %d\n"
-                 "- Technology genre matches: %d\n"
-                 "- \"programming\" keyword matches: %d\n"
-                 "- Active user reading history: %d | Favorites: %d | Borrowed: %d\n\n"
-                 "All search, filter, sort, and recommendation services are operational.",
-                 avail, bookCount, tech, prog,
-                 currentUser.historyCount, session.favoriteCount, session.borrowedCount);
-    }
-    else if (scenId == ID_SCEN_CAPACITY)
-    {
-        int capIdx = (int)SendMessage(capLimitCombo, CB_GETCURSEL, 0, 0);
-        int limit = (capIdx == 1) ? 5 : ((capIdx == 2) ? 10 : 3);
-
-        clock_t start = clock();
-        Book *availCopy = malloc(bookCount * sizeof(Book));
-        if (!availCopy) return;
-        int nAvail = 0;
-        for (int i = 0; i < bookCount; i++)
-            if (books[i].available) availCopy[nAvail++] = books[i];
-
-        sortBooksArray(availCopy, nAvail, 2, 0); /* Rating High-Low */
-        double ms = ((double)(clock() - start) / CLOCKS_PER_SEC) * 1000.0;
-
-        int picked = (nAvail < limit) ? nAvail : limit;
-
-        snprintf(scenReport.title, sizeof(scenReport.title), "SCENARIO 2 - CAPACITY / CONSTRAINT SHOCK");
-        snprintf(scenReport.status, sizeof(scenReport.status), "CONSTRAINT HANDLED");
-        snprintf(scenReport.datasetInfo, sizeof(scenReport.datasetInfo), "%d Available Books (Cap Limit = %d)", nAvail, limit);
-        snprintf(scenReport.algorithmInfo, sizeof(scenReport.algorithmInfo), "Greedy Top-K Selection via Merge Sort by Rating");
-        snprintf(scenReport.execTime, sizeof(scenReport.execTime), "%.4f ms", ms);
-
-        snprintf(scenReport.details, sizeof(scenReport.details),
-                 "Constraint: Maximum %d available resources may be allocated.\nSelected highest-rated available books:\n\n", limit);
-        for (int i = 0; i < picked; i++)
-        {
-            char line[200];
-            snprintf(line, sizeof(line), "%d. %s  —  %s (%s)  |  Rating: %.1f / 5\n",
-                     i + 1, availCopy[i].title, availCopy[i].author, availCopy[i].genre, availCopy[i].rating);
-            strncat(scenReport.details, line, sizeof(scenReport.details) - strlen(scenReport.details) - 1);
-        }
-        free(availCopy);
-    }
-    else if (scenId == ID_SCEN_STRESS)
-    {
-        const int size = 5000;
-        Book *mData = malloc(size * sizeof(Book));
-        Book *qData = malloc(size * sizeof(Book));
-        if (!mData || !qData) { free(mData); free(qData); return; }
-
-        for (int i = 0; i < size; i++)
-        {
-            int v = (i * 7919 + 104729) % size;
-            mData[i].id = v + 1;
-            snprintf(mData[i].title, sizeof(mData[i].title), "Synthetic Book %06d", v);
-            strcpy(mData[i].author, "Stress Author");
-            strcpy(mData[i].genre, "Synthetic");
-            strcpy(mData[i].keywords, "stress scalability");
-            mData[i].rating = 4.0f;
-            mData[i].available = 1;
-            qData[i] = mData[i];
-        }
-
-        clock_t t1 = clock();
-        mergeSort(mData, 0, size - 1);
-        double mMs = ((double)(clock() - t1) / CLOCKS_PER_SEC) * 1000.0;
-
-        clock_t t2 = clock();
-        quickSort(qData, 0, size - 1);
-        double qMs = ((double)(clock() - t2) / CLOCKS_PER_SEC) * 1000.0;
-
-        free(mData);
-        free(qData);
-
-        snprintf(scenReport.title, sizeof(scenReport.title), "SCENARIO 3 - LARGE-DATA STRESS TEST");
-        snprintf(scenReport.status, sizeof(scenReport.status), "COMPLETED");
-        snprintf(scenReport.datasetInfo, sizeof(scenReport.datasetInfo), "%d Synthetic Book Records (Heap Allocated)", size);
-        snprintf(scenReport.algorithmInfo, sizeof(scenReport.algorithmInfo), "Merge Sort O(n log n) vs Quick Sort Avg O(n log n)");
-        snprintf(scenReport.execTime, sizeof(scenReport.execTime), "Merge: %.3f ms | Quick: %.3f ms", mMs, qMs);
-        snprintf(scenReport.details, sizeof(scenReport.details),
-                 "Stress Test Summary:\n"
-                 "- Synthetic Dataset: %d records\n"
-                 "- Merge Sort Time:   %.4f ms  (Guaranteed Worst-Case O(n log n))\n"
-                 "- Quick Sort Time:   %.4f ms  (Average O(n log n), Worst O(n^2))\n"
-                 "- Measured Winner:   %s\n\n"
-                 "Dynamic heap memory allocated and freed cleanly with zero crashes.",
-                 size, mMs, qMs,
-                 mMs < qMs ? "Merge Sort" : (qMs < mMs ? "Quick Sort" : "Tie"));
-    }
-
-    InvalidateRect(mainWindow, NULL, FALSE);
-}
-
-
-/* =========================================================
    SWITCH SIDEBAR PAGE
    ========================================================= */
 void switchToPage(HWND hwnd, int navId)
@@ -2424,24 +1923,6 @@ void switchToPage(HWND hwnd, int navId)
             strcpy(currentPageSubtitle, "Latest 10 Unique Books Explored");
             showRecentView();
             break;
-
-        case ID_ALGORITHMS:
-            strcpy(currentPageTitle, "DAA Algorithm Lab");
-            strcpy(currentPageSubtitle, "Live C Backend Execution & Complexity Analysis");
-            if (!labHasResult) runAlgorithmLabAction(ID_LAB_MERGE);
-            break;
-
-        case ID_BENCHMARK:
-            strcpy(currentPageTitle, "Algorithm Benchmarks");
-            strcpy(currentPageSubtitle, "Empirical Merge Sort vs Quick Sort Timing");
-            if (!benchHasRun) runFullBenchmarks();
-            break;
-
-        case ID_SCENARIOS:
-            strcpy(currentPageTitle, "Test Scenarios");
-            strcpy(currentPageSubtitle, "Normal Operation | Capacity Shock | Stress Test");
-            if (!scenHasResult) runScenarioAction(ID_SCEN_NORMAL);
-            break;
     }
 
     InvalidateRect(hwnd, NULL, FALSE);
@@ -2471,209 +1952,6 @@ void drawCardWithPinkHeader(HDC hdc, int x, int y, int w, int h, int headerH)
     SelectObject(hdc, oldB);
     SelectObject(hdc, oldP);
     DeleteObject(borderPen);
-}
-
-void paintAlgorithmLabCard(HDC hdc, const Layout *L)
-{
-    drawCardWithPinkHeader(hdc, L->contentX, L->bottomY, L->contentW, L->bottomH, 46);
-    drawCodeIcon(hdc, L->contentX + 26, L->bottomY + 23, COLOR_TITLE);
-    SelectObject(hdc, fontHeading);
-    SetTextColor(hdc, COLOR_TITLE);
-    TextOut(hdc, L->contentX + 46, L->bottomY + 12, labHasResult ? labReport.name : "Select an Algorithm Above",
-            (int)strlen(labHasResult ? labReport.name : "Select an Algorithm Above"));
-
-    if (!labHasResult) return;
-
-    int x0 = L->contentX + 20;
-    int y0 = L->bottomY + 60;
-    int colW = (L->contentW - 60) / 3;
-
-    const char *tileLabels[6] = {"DATASET / INPUT", "EXECUTION TIME", "STATUS", "TIME COMPLEXITY", "SPACE COMPLEXITY", "PURPOSE"};
-    const char *tileVals[6]   = {labReport.inputSize, labReport.execTime, labReport.status, labReport.timeComplex, labReport.spaceComplex, labReport.purpose};
-
-    HPEN pen = CreatePen(PS_SOLID, 1, COLOR_BORDER);
-    for (int i = 0; i < 6; i++)
-    {
-        int col = i % 3;
-        int row = i / 3;
-        int tx = x0 + col * (colW + 10);
-        int ty = y0 + row * 68;
-        int tw = (col == 2) ? (L->contentRight - 20 - tx) : colW;
-
-        HGDIOBJ oldB = SelectObject(hdc, softPinkBrush);
-        HGDIOBJ oldP = SelectObject(hdc, pen);
-        RoundRect(hdc, tx, ty, tx + tw, ty + 58, 12, 12);
-        SelectObject(hdc, oldP);
-        SelectObject(hdc, oldB);
-
-        SelectObject(hdc, fontSmall);
-        SetTextColor(hdc, COLOR_MUTED);
-        TextOut(hdc, tx + 12, ty + 8, tileLabels[i], (int)strlen(tileLabels[i]));
-
-        SelectObject(hdc, fontBold);
-        SetTextColor(hdc, (i == 1 || i == 2) ? COLOR_TITLE : COLOR_TEXT);
-        RECT vr = {tx + 12, ty + 28, tx + tw - 10, ty + 52};
-        DrawText(hdc, tileVals[i], -1, &vr, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
-    }
-
-    /* Result Output Panel */
-    int resY = y0 + 146;
-    int resH = (L->bottomY + L->bottomH - 16) - resY;
-    if (resH > 60)
-    {
-        HGDIOBJ oldB = SelectObject(hdc, whiteBrush);
-        HGDIOBJ oldP = SelectObject(hdc, pen);
-        RoundRect(hdc, x0, resY, L->contentRight - 20, resY + resH, 12, 12);
-        SelectObject(hdc, oldP);
-        SelectObject(hdc, oldB);
-
-        SelectObject(hdc, fontBold);
-        SetTextColor(hdc, COLOR_TITLE);
-        TextOut(hdc, x0 + 14, resY + 10, "Execution Result:", 17);
-
-        SelectObject(hdc, fontNormal);
-        SetTextColor(hdc, COLOR_TEXT);
-        RECT rr = {x0 + 14, resY + 34, L->contentRight - 34, resY + resH - 10};
-        DrawText(hdc, labReport.resultText, -1, &rr, DT_LEFT | DT_WORDBREAK);
-    }
-
-    DeleteObject(pen);
-}
-
-void paintBenchmarksCard(HDC hdc, const Layout *L)
-{
-    drawCardWithPinkHeader(hdc, L->contentX, L->bottomY, L->contentW, L->bottomH, 46);
-    drawChartIcon(hdc, L->contentX + 26, L->bottomY + 23, COLOR_TITLE);
-    SelectObject(hdc, fontHeading);
-    SetTextColor(hdc, COLOR_TITLE);
-    TextOut(hdc, L->contentX + 46, L->bottomY + 12, "Merge Sort vs Quick Sort — Real C Execution Benchmark", 53);
-
-    int tx = L->contentX + 20;
-    int ty = L->bottomY + 60;
-    int tw = L->contentW - 40;
-    int colW = tw / 4;
-
-    /* Table Header */
-    RECT hdr = {tx, ty, tx + tw, ty + 34};
-    FillRect(hdc, &hdr, maroonBrush);
-
-    SelectObject(hdc, fontBold);
-    SetTextColor(hdc, COLOR_WHITE);
-    const char *cols[4] = {"Dataset Size", "Merge Sort Time", "Quick Sort Time", "Measured Winner"};
-    for (int c = 0; c < 4; c++)
-    {
-        RECT cr = {tx + c * colW + 14, ty, tx + (c + 1) * colW - 8, ty + 34};
-        DrawText(hdc, cols[c], -1, &cr, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-    }
-
-    /* 5 Measured Rows */
-    int rowH = 34;
-    for (int i = 0; i < 5; i++)
-    {
-        int ry = ty + 34 + i * rowH;
-        RECT rr = {tx, ry, tx + tw, ry + rowH};
-        FillRect(hdc, &rr, (i % 2 == 0) ? whiteBrush : softPinkBrush);
-
-        char c0[32], c1[32], c2[32];
-        snprintf(c0, sizeof(c0), "%d books", benchRows[i].size);
-        snprintf(c1, sizeof(c1), "%.4f ms", benchRows[i].mergeMs);
-        snprintf(c2, sizeof(c2), "%.4f ms", benchRows[i].quickMs);
-        const char *vals[4] = {c0, c1, c2, benchRows[i].winner};
-
-        for (int c = 0; c < 4; c++)
-        {
-            SelectObject(hdc, (c == 0 || c == 3) ? fontBold : fontNormal);
-            SetTextColor(hdc, (c == 3) ? COLOR_TITLE : COLOR_TEXT);
-            RECT cr = {tx + c * colW + 14, ry, tx + (c + 1) * colW - 8, ry + rowH};
-            DrawText(hdc, vals[c], -1, &cr, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-        }
-    }
-
-    /* Theoretical Complexity Footer */
-    int fy = ty + 34 + 5 * rowH + 14;
-    int fh = (L->bottomY + L->bottomH - 14) - fy;
-    if (fh >= 56)
-    {
-        HPEN pen = CreatePen(PS_SOLID, 1, COLOR_BORDER);
-        HGDIOBJ oldB = SelectObject(hdc, softPinkBrush);
-        HGDIOBJ oldP = SelectObject(hdc, pen);
-        RoundRect(hdc, tx, fy, tx + tw, fy + fh, 12, 12);
-        SelectObject(hdc, oldP);
-        SelectObject(hdc, oldB);
-        DeleteObject(pen);
-
-        SelectObject(hdc, fontBold);
-        SetTextColor(hdc, COLOR_TITLE);
-        TextOut(hdc, tx + 14, fy + 8, "Theoretical Complexity Comparison:", 34);
-
-        SelectObject(hdc, fontSmall);
-        SetTextColor(hdc, COLOR_TEXT);
-        TextOut(hdc, tx + 14, fy + 30, "Merge Sort:  Best O(n log n)  |  Average O(n log n)  |  Worst O(n log n)  |  Extra Space O(n)", 92);
-        if (fh >= 68)
-            TextOut(hdc, tx + 14, fy + 50, "Quick Sort:  Best O(n log n)  |  Average O(n log n)  |  Worst O(n^2)      |  Extra Space O(log n)", 96);
-    }
-}
-
-void paintScenarioCard(HDC hdc, const Layout *L)
-{
-    drawCardWithPinkHeader(hdc, L->contentX, L->bottomY, L->contentW, L->bottomH, 46);
-    drawGearIcon(hdc, L->contentX + 26, L->bottomY + 23, COLOR_TITLE);
-    SelectObject(hdc, fontHeading);
-    SetTextColor(hdc, COLOR_TITLE);
-    TextOut(hdc, L->contentX + 46, L->bottomY + 12, scenHasResult ? scenReport.title : "Select a Test Scenario Above",
-            (int)strlen(scenHasResult ? scenReport.title : "Select a Test Scenario Above"));
-
-    if (!scenHasResult) return;
-
-    int x0 = L->contentX + 20;
-    int y0 = L->bottomY + 60;
-    int halfW = (L->contentW - 50) / 2;
-
-    HPEN pen = CreatePen(PS_SOLID, 1, COLOR_BORDER);
-    const char *mLbl[4] = {"DATASET SIZE", "STATUS", "ALGORITHM", "EXECUTION TIME"};
-    const char *mVal[4] = {scenReport.datasetInfo, scenReport.status, scenReport.algorithmInfo, scenReport.execTime};
-
-    for (int i = 0; i < 4; i++)
-    {
-        int col = i % 2;
-        int row = i / 2;
-        int tx = x0 + col * (halfW + 10);
-        int ty = y0 + row * 62;
-        int tw = (col == 1) ? (L->contentRight - 20 - tx) : halfW;
-
-        HGDIOBJ oldB = SelectObject(hdc, softPinkBrush);
-        HGDIOBJ oldP = SelectObject(hdc, pen);
-        RoundRect(hdc, tx, ty, tx + tw, ty + 54, 12, 12);
-        SelectObject(hdc, oldP);
-        SelectObject(hdc, oldB);
-
-        SelectObject(hdc, fontSmall);
-        SetTextColor(hdc, COLOR_MUTED);
-        TextOut(hdc, tx + 12, ty + 6, mLbl[i], (int)strlen(mLbl[i]));
-
-        SelectObject(hdc, fontBold);
-        SetTextColor(hdc, (i == 1 || i == 3) ? COLOR_TITLE : COLOR_TEXT);
-        RECT vr = {tx + 12, ty + 25, tx + tw - 10, ty + 48};
-        DrawText(hdc, mVal[i], -1, &vr, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
-    }
-
-    int dy = y0 + 132;
-    int dh = (L->bottomY + L->bottomH - 16) - dy;
-    if (dh > 60)
-    {
-        HGDIOBJ oldB = SelectObject(hdc, whiteBrush);
-        HGDIOBJ oldP = SelectObject(hdc, pen);
-        RoundRect(hdc, x0, dy, L->contentRight - 20, dy + dh, 12, 12);
-        SelectObject(hdc, oldP);
-        SelectObject(hdc, oldB);
-
-        SelectObject(hdc, fontNormal);
-        SetTextColor(hdc, COLOR_TEXT);
-        RECT dr = {x0 + 14, dy + 12, L->contentRight - 34, dy + dh - 10};
-        DrawText(hdc, scenReport.details, -1, &dr, DT_LEFT | DT_WORDBREAK);
-    }
-
-    DeleteObject(pen);
 }
 
 void paintMainWindow(HDC hdc, const RECT *rc)
@@ -2846,37 +2124,6 @@ void paintMainWindow(HDC hdc, const RECT *rc)
         TextOut(hdc, L.contentX + 16,  308, "Sort By:", 8);
         TextOut(hdc, L.contentX + 260, 308, "Algorithm:", 10);
     }
-    else if (activeNavId == ID_ALGORITHMS)
-    {
-        drawCodeIcon(hdc, L.contentX + 24, L.midCardY + 22, COLOR_TITLE);
-        SelectObject(hdc, fontHeading);
-        SetTextColor(hdc, COLOR_TITLE);
-        TextOut(hdc, L.contentX + 42, L.midCardY + 11, "Run C Backend Algorithms", 24);
-    }
-    else if (activeNavId == ID_BENCHMARK)
-    {
-        drawChartIcon(hdc, L.contentX + 24, L.midCardY + 22, COLOR_TITLE);
-        SelectObject(hdc, fontHeading);
-        SetTextColor(hdc, COLOR_TITLE);
-        TextOut(hdc, L.contentX + 42, L.midCardY + 11, "Sorting Performance Benchmark", 29);
-
-        SelectObject(hdc, fontNormal);
-        SetTextColor(hdc, COLOR_TEXT);
-        TextOut(hdc, L.contentX + 20, 282, "Real clock() timings on 100, 300, 1000, 5000, and 10000 books.", 62);
-    }
-    else if (activeNavId == ID_SCENARIOS)
-    {
-        drawGearIcon(hdc, L.contentX + 24, L.midCardY + 22, COLOR_TITLE);
-        SelectObject(hdc, fontHeading);
-        SetTextColor(hdc, COLOR_TITLE);
-        TextOut(hdc, L.contentX + 42, L.midCardY + 11, "Evaluation Test Scenarios", 25);
-
-        int scW = (L.contentW - 36 - 140 - 3 * 12) / 3;
-        if (scW < 150) scW = 150;
-        SelectObject(hdc, fontBold);
-        SetTextColor(hdc, COLOR_TEXT);
-        TextOut(hdc, L.contentX + 18 + 2 * scW + 20, 284, "Limit:", 6);
-    }
     else
     {
         /* Recommendations / Favorites / Borrowed / History / Recent summary banner */
@@ -2889,103 +2136,88 @@ void paintMainWindow(HDC hdc, const RECT *rc)
     }
 
     /* 5. Bottom Area */
-    if (activeNavId == ID_ALGORITHMS)
+    /* Left Card: Library Collection */
+    drawCardWithPinkHeader(hdc, L.leftX, L.bottomY, L.leftW, L.bottomH, 46);
+    drawOpenBookIcon(hdc, L.leftX + 26, L.bottomY + 23, 9, 7, COLOR_TITLE, 0);
+    SelectObject(hdc, fontHeading);
+    SetTextColor(hdc, COLOR_TEXT);
+    TextOut(hdc, L.leftX + 46, L.bottomY + 12, listHeaderTitle, (int)strlen(listHeaderTitle));
+
+    oldB = SelectObject(hdc, whiteBrush);
+    oldP = SelectObject(hdc, inputPen);
+    RoundRect(hdc, L.listBorderX, L.listBorderY, L.listBorderX + L.listBorderW, L.listBorderY + L.listBorderH, 10, 10);
+    SelectObject(hdc, oldP);
+    SelectObject(hdc, oldB);
+
+    /* Right Card: Book Details */
+    drawCardWithPinkHeader(hdc, L.rightX, L.bottomY, L.rightW, L.bottomH, 46);
+    drawInfoIcon(hdc, L.rightX + 26, L.bottomY + 23, COLOR_TITLE);
+    SelectObject(hdc, fontHeading);
+    SetTextColor(hdc, COLOR_TITLE);
+    TextOut(hdc, L.rightX + 46, L.bottomY + 12, "Book Details", 12);
+
+    if (selectedBookIndex >= 0 && selectedBookIndex < bookCount)
     {
-        paintAlgorithmLabCard(hdc, &L);
-    }
-    else if (activeNavId == ID_BENCHMARK)
-    {
-        paintBenchmarksCard(hdc, &L);
-    }
-    else if (activeNavId == ID_SCENARIOS)
-    {
-        paintScenarioCard(hdc, &L);
-    }
-    else
-    {
-        /* Left Card: Library Collection */
-        drawCardWithPinkHeader(hdc, L.leftX, L.bottomY, L.leftW, L.bottomH, 46);
-        drawOpenBookIcon(hdc, L.leftX + 26, L.bottomY + 23, 9, 7, COLOR_TITLE, 0);
-        SelectObject(hdc, fontHeading);
-        SetTextColor(hdc, COLOR_TEXT);
-        TextOut(hdc, L.leftX + 46, L.bottomY + 12, listHeaderTitle, (int)strlen(listHeaderTitle));
+        Book *b = &books[selectedBookIndex];
+        char ratingBuf[32], kwPretty[420];
+        snprintf(ratingBuf, sizeof(ratingBuf), "%.1f / 5", b->rating);
+        formatKeywordsPretty(b->keywords, kwPretty, sizeof(kwPretty));
 
-        oldB = SelectObject(hdc, whiteBrush);
-        oldP = SelectObject(hdc, inputPen);
-        RoundRect(hdc, L.listBorderX, L.listBorderY, L.listBorderX + L.listBorderW, L.listBorderY + L.listBorderH, 10, 10);
-        SelectObject(hdc, oldP);
-        SelectObject(hdc, oldB);
+        const char *availLabel = b->available
+            ? "Available"
+            : (isBookBorrowedByUser(b->id) ? "Borrowed (By You)" : "Unavailable");
 
-        /* Right Card: Book Details */
-        drawCardWithPinkHeader(hdc, L.rightX, L.bottomY, L.rightW, L.bottomH, 46);
-        drawInfoIcon(hdc, L.rightX + 26, L.bottomY + 23, COLOR_TITLE);
-        SelectObject(hdc, fontHeading);
-        SetTextColor(hdc, COLOR_TITLE);
-        TextOut(hdc, L.rightX + 46, L.bottomY + 12, "Book Details", 12);
+        const char *labels[6] = {"Title:", "Author:", "Genre:", "Rating:", "Availability:", "Keywords:"};
+        const char *values[6] = {b->title, b->author, b->genre, ratingBuf, availLabel, kwPretty};
 
-        if (selectedBookIndex >= 0 && selectedBookIndex < bookCount)
-        {
-            Book *b = &books[selectedBookIndex];
-            char ratingBuf[32], kwPretty[420];
-            snprintf(ratingBuf, sizeof(ratingBuf), "%.1f / 5", b->rating);
-            formatKeywordsPretty(b->keywords, kwPretty, sizeof(kwPretty));
+        int labelX = L.rightX + 18;
+        int valueX = L.rightX + 128;
+        int valueR = L.rightX + L.rightW - 18;
+        int rowY = L.bottomY + 56;
 
-            const char *availLabel = b->available
-                ? "Available"
-                : (isBookBorrowedByUser(b->id) ? "Borrowed (By You)" : "Unavailable");
-
-            const char *labels[6] = {"Title:", "Author:", "Genre:", "Rating:", "Availability:", "Keywords:"};
-            const char *values[6] = {b->title, b->author, b->genre, ratingBuf, availLabel, kwPretty};
-
-            int labelX = L.rightX + 18;
-            int valueX = L.rightX + 128;
-            int valueR = L.rightX + L.rightW - 18;
-            int rowY = L.bottomY + 56;
-
-            for (int i = 0; i < 6; i++)
-            {
-                SelectObject(hdc, fontNormal);
-                SetTextColor(hdc, COLOR_MUTED);
-                TextOut(hdc, labelX, rowY, labels[i], (int)strlen(labels[i]));
-
-                int emph = (i == 0 || i == 4);
-                SelectObject(hdc, emph ? fontBold : fontNormal);
-                SetTextColor(hdc, emph ? COLOR_TITLE : COLOR_TEXT);
-
-                RECT vr = {valueX, rowY, valueR, (i == 5) ? (rowY + 38) : (rowY + 22)};
-                UINT flags = (i == 5) ? (DT_LEFT | DT_WORDBREAK) : (DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
-                DrawText(hdc, values[i], -1, &vr, flags);
-
-                rowY += 23;
-            }
-
-            /* Recommendation / Similarity Reason Box (when present) */
-            if (selectedDisplayPos >= 0 && selectedDisplayPos < displayCount && strlen(displayReasons[selectedDisplayPos]) > 0)
-            {
-                int boxTop = rowY + 18;
-                int boxBot = L.detBtnY1 - 8;
-                if (boxBot - boxTop >= 32)
-                {
-                    oldB = SelectObject(hdc, softPinkBrush);
-                    oldP = SelectObject(hdc, cardBorder);
-                    RoundRect(hdc, L.rightX + 16, boxTop, L.rightX + L.rightW - 16, boxBot, 10, 10);
-                    SelectObject(hdc, oldP);
-                    SelectObject(hdc, oldB);
-
-                    SelectObject(hdc, fontSmall);
-                    SetTextColor(hdc, COLOR_TITLE);
-                    RECT rr = {L.rightX + 24, boxTop + 6, L.rightX + L.rightW - 24, boxBot - 4};
-                    DrawText(hdc, displayReasons[selectedDisplayPos], -1, &rr, DT_LEFT | DT_WORDBREAK);
-                }
-            }
-        }
-        else
+        for (int i = 0; i < 6; i++)
         {
             SelectObject(hdc, fontNormal);
             SetTextColor(hdc, COLOR_MUTED);
-            RECT mr = {L.rightX + 20, L.bottomY + 72, L.rightX + L.rightW - 20, L.detBtnY1 - 12};
-            DrawText(hdc, detailsStatusText, -1, &mr, DT_LEFT | DT_WORDBREAK);
+            TextOut(hdc, labelX, rowY, labels[i], (int)strlen(labels[i]));
+
+            int emph = (i == 0 || i == 4);
+            SelectObject(hdc, emph ? fontBold : fontNormal);
+            SetTextColor(hdc, emph ? COLOR_TITLE : COLOR_TEXT);
+
+            RECT vr = {valueX, rowY, valueR, (i == 5) ? (rowY + 38) : (rowY + 22)};
+            UINT flags = (i == 5) ? (DT_LEFT | DT_WORDBREAK) : (DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
+            DrawText(hdc, values[i], -1, &vr, flags);
+
+            rowY += 23;
         }
+
+        /* Recommendation / Similarity Reason Box (when present) */
+        if (selectedDisplayPos >= 0 && selectedDisplayPos < displayCount && strlen(displayReasons[selectedDisplayPos]) > 0)
+        {
+            int boxTop = rowY + 18;
+            int boxBot = L.detBtnY1 - 8;
+            if (boxBot - boxTop >= 32)
+            {
+                oldB = SelectObject(hdc, softPinkBrush);
+                oldP = SelectObject(hdc, cardBorder);
+                RoundRect(hdc, L.rightX + 16, boxTop, L.rightX + L.rightW - 16, boxBot, 10, 10);
+                SelectObject(hdc, oldP);
+                SelectObject(hdc, oldB);
+
+                SelectObject(hdc, fontSmall);
+                SetTextColor(hdc, COLOR_TITLE);
+                RECT rr = {L.rightX + 24, boxTop + 6, L.rightX + L.rightW - 24, boxBot - 4};
+                DrawText(hdc, displayReasons[selectedDisplayPos], -1, &rr, DT_LEFT | DT_WORDBREAK);
+            }
+        }
+    }
+    else
+    {
+        SelectObject(hdc, fontNormal);
+        SetTextColor(hdc, COLOR_MUTED);
+        RECT mr = {L.rightX + 20, L.bottomY + 72, L.rightX + L.rightW - 20, L.detBtnY1 - 12};
+        DrawText(hdc, detailsStatusText, -1, &mr, DT_LEFT | DT_WORDBREAK);
     }
 
     SelectObject(hdc, oldFont);
@@ -2999,8 +2231,8 @@ void paintMainWindow(HDC hdc, const RECT *rc)
    ========================================================= */
 void createInterface(HWND hwnd, HINSTANCE inst)
 {
-    /* 11 Sidebar Navigation Buttons */
-    const char *menuLabels[11] = {
+    /* 8 Sidebar Navigation Buttons */
+    const char *menuLabels[8] = {
         "Dashboard",
         "Browse Books",
         "Smart Search",
@@ -3008,14 +2240,11 @@ void createInterface(HWND hwnd, HINSTANCE inst)
         "Favorites",
         "Borrowed Books",
         "Reading History",
-        "Recently Viewed",
-        "Algorithm Lab",
-        "Benchmarks",
-        "Test Scenarios"
+        "Recently Viewed"
     };
 
     int y = 78;
-    for (int i = 0; i < 11; i++)
+    for (int i = 0; i < 8; i++)
     {
         HWND btn = CreateWindow(
             "BUTTON", menuLabels[i], WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
@@ -3083,28 +2312,6 @@ void createInterface(HWND hwnd, HINSTANCE inst)
 
     /* Banner Action Button */
     setFont(CreateWindow("BUTTON", "Action", WS_CHILD | BS_OWNERDRAW, 0, 0, 170, 40, hwnd, (HMENU)ID_BANNER_ACTION, inst, NULL), fontBold);
-
-    /* Algorithm Lab Buttons */
-    setFont(CreateWindow("BUTTON", "Merge Sort",       WS_CHILD | BS_OWNERDRAW, 0, 0, 140, 38, hwnd, (HMENU)ID_LAB_MERGE,    inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "Quick Sort",       WS_CHILD | BS_OWNERDRAW, 0, 0, 140, 38, hwnd, (HMENU)ID_LAB_QUICK,    inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "Iter Binary",      WS_CHILD | BS_OWNERDRAW, 0, 0, 140, 38, hwnd, (HMENU)ID_LAB_ITER_BIN, inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "Rec Binary",       WS_CHILD | BS_OWNERDRAW, 0, 0, 140, 38, hwnd, (HMENU)ID_LAB_REC_BIN,  inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "KMP Search",       WS_CHILD | BS_OWNERDRAW, 0, 0, 180, 38, hwnd, (HMENU)ID_LAB_KMP,      inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "Rabin-Karp",       WS_CHILD | BS_OWNERDRAW, 0, 0, 180, 38, hwnd, (HMENU)ID_LAB_RABIN,    inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "Dijkstra Graph",   WS_CHILD | BS_OWNERDRAW, 0, 0, 180, 38, hwnd, (HMENU)ID_LAB_DIJKSTRA, inst, NULL), fontBold);
-
-    /* Benchmark & Scenario controls */
-    setFont(CreateWindow("BUTTON", "Run Benchmarks Now", WS_CHILD | BS_OWNERDRAW, 0, 0, 220, 42, hwnd, (HMENU)ID_RUN_BENCHMARK, inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "1. Normal Operation", WS_CHILD | BS_OWNERDRAW, 0, 0, 200, 42, hwnd, (HMENU)ID_SCEN_NORMAL,  inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "2. Capacity Shock",   WS_CHILD | BS_OWNERDRAW, 0, 0, 200, 42, hwnd, (HMENU)ID_SCEN_CAPACITY, inst, NULL), fontBold);
-    setFont(CreateWindow("BUTTON", "3. Stress Test",      WS_CHILD | BS_OWNERDRAW, 0, 0, 200, 42, hwnd, (HMENU)ID_SCEN_STRESS,  inst, NULL), fontBold);
-
-    capLimitCombo = CreateWindow("COMBOBOX", "", WS_CHILD | CBS_DROPDOWNLIST | WS_VSCROLL, 0, 0, 68, 160, hwnd, (HMENU)ID_CAP_LIMIT_COMBO, inst, NULL);
-    setFont(capLimitCombo, fontNormal);
-    SendMessage(capLimitCombo, CB_ADDSTRING, 0, (LPARAM)"3");
-    SendMessage(capLimitCombo, CB_ADDSTRING, 0, (LPARAM)"5");
-    SendMessage(capLimitCombo, CB_ADDSTRING, 0, (LPARAM)"10");
-    SendMessage(capLimitCombo, CB_SETCURSEL, 0, 0);
 
     /* Book List & 4 Book Details Buttons */
     bookList = CreateWindow(
@@ -3194,7 +2401,7 @@ LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT message, WPARAM wParam, LPARAM 
             }
             if (dis->CtlType == ODT_BUTTON)
             {
-                if (dis->CtlID >= ID_DASHBOARD && dis->CtlID <= ID_SCENARIOS)
+                if (dis->CtlID >= ID_DASHBOARD && dis->CtlID <= ID_RECENT)
                     drawSidebarButton(dis);
                 else if (dis->CtlID >= ID_ADD_HISTORY && dis->CtlID <= ID_BORROW_BOOK)
                     drawActionButton(dis, COLOR_WHITE);
@@ -3240,7 +2447,7 @@ LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT message, WPARAM wParam, LPARAM 
                 return 0;
             }
 
-            if (id >= ID_DASHBOARD && id <= ID_SCENARIOS)
+            if (id >= ID_DASHBOARD && id <= ID_RECENT)
             {
                 switchToPage(hwnd, id);
                 return 0;
@@ -3304,26 +2511,6 @@ LRESULT CALLBACK WindowProcedure(HWND hwnd, UINT message, WPARAM wParam, LPARAM 
                 case ID_ADD_FAVORITE: toggleFavoriteAction(hwnd); break;
                 case ID_FIND_SIMILAR: showSimilarBooksForSelected(hwnd); break;
                 case ID_BORROW_BOOK:  toggleBorrowAction(hwnd); break;
-
-                case ID_LAB_MERGE:
-                case ID_LAB_QUICK:
-                case ID_LAB_ITER_BIN:
-                case ID_LAB_REC_BIN:
-                case ID_LAB_KMP:
-                case ID_LAB_RABIN:
-                case ID_LAB_DIJKSTRA:
-                    runAlgorithmLabAction(id);
-                    break;
-
-                case ID_RUN_BENCHMARK:
-                    runFullBenchmarks();
-                    break;
-
-                case ID_SCEN_NORMAL:
-                case ID_SCEN_CAPACITY:
-                case ID_SCEN_STRESS:
-                    runScenarioAction(id);
-                    break;
             }
             return 0;
         }
